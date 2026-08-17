@@ -26,7 +26,7 @@
 #let birth-icon = box(fa-icon("cake", fill: color-darknight))
 #let homepage-icon = box(fa-icon("home", fill: color-darknight))
 #let website-icon = box(fa-icon("globe", fill: color-darknight))
-#let address-icon = box(fa-icon("location-crosshairs", fill: color-darknight))
+#let address-icon = box(fa-icon("envelopes-bulk", fill: color-darknight))
 
 /// Helpers
 
@@ -104,7 +104,7 @@
   ]
 }
 
-#let __resume_footer(author, language, lang_data, date, use-smallcaps: true) = {
+#let __resume_footer(author, language, lang_data, date, cv: false, use-smallcaps: true) = {
   set text(fill: gray, size: 8pt)
   __justify_align_3[
     #__apply_smallcaps(date, use-smallcaps)
@@ -112,7 +112,7 @@
     #__apply_smallcaps(
       {
         let name = __format_author_name(author, language)
-        name + " · " + linguify("resume", from: lang_data)
+        name + " · " + linguify(if cv { "curriculum-vitae" } else { "resume" }, from: lang_data)
       },
       use-smallcaps,
     )
@@ -419,6 +419,7 @@
   show-address-icon: false,
   description: none,
   keywords: (),
+  cv: false,
   body,
 ) = {
   if type(accent-color) == str {
@@ -429,7 +430,7 @@
 
   let desc = if description == none {
     (
-      lflib._linguify("resume", lang: language, from: lang_data).ok
+      lflib._linguify(if cv { "curriculum-vitae" } else { "resume" }, lang: language, from: lang_data).ok
         + " "
         + author.firstname
         + " "
@@ -442,7 +443,7 @@
   show: body => context {
     set document(
       author: author.firstname + " " + author.lastname,
-      title: lflib._linguify("resume", lang: language, from: lang_data).ok,
+      title: lflib._linguify(if cv { "curriculum-vitae" } else { "resume" }, lang: language, from: lang_data).ok,
       description: desc,
       keywords: keywords,
     )
@@ -471,6 +472,7 @@
       lang_data,
       date,
       use-smallcaps: use-smallcaps,
+      cv: cv,
     )] else [],
     footer-descent: 35%,
   )
@@ -827,9 +829,7 @@
   show: body => context {
     set document(
       author: author.firstname + " " + author.lastname,
-      title: lflib
-        ._linguify("cover-letter", lang: language, from: lang_data)
-        .ok,
+      title: lflib._linguify("cover-letter", lang: language, from: lang_data).ok,
       description: desc,
       keywords: keywords,
     )
